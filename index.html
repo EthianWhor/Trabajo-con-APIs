@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reto JS Asíncrono – Meals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Catálogo & Favoritos</h1>
+        <p class="muted">Datos en vivo desde <strong>TheMealDB</strong> (fetch + async/await)</p>
+      </div>
+      <div class="header-actions">
+        <button id="btnRandom" class="btn primary" type="button">Cargar plato aleatorio</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card" aria-labelledby="detailTitle">
+      <div class="card-header">
+        <h2 id="detailTitle">Detalle del plato</h2>
+        <div class="card-actions">
+          <button id="btnToggleFav" class="btn" type="button" disabled>
+            ☆ Guardar en favoritos
+          </button>
+        </div>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <article id="mealDetail" class="meal" hidden>
+        <div class="meal-hero">
+          <img id="mealImg" alt="" loading="lazy" />
+          <div class="meal-meta">
+            <p class="pill"><span class="label">ID</span> <span id="mealId">—</span></p>
+            <h3 id="mealName" class="meal-title">—</h3>
+            <p class="muted"><span class="label">Categoría:</span> <span id="mealCategory">—</span></p>
+          </div>
+        </div>
+
+        <div class="meal-body">
+          <div>
+            <h4>Ingredientes</h4>
+            <ul id="ingredients" class="ingredients"></ul>
+          </div>
+          <div>
+            <h4>Preparación</h4>
+            <p id="instructions" class="instructions"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="card" aria-labelledby="favTitle">
+      <div class="card-header">
+        <h2 id="favTitle">Favoritos</h2>
+        <span id="favCount" class="pill">0</span>
+      </div>
+
+      <div id="favEmpty" class="empty" hidden>
+        <p><strong>Sin favoritos aún.</strong></p>
+        <p class="muted">Guarda un plato para verlo aquí y poder consultarlo de nuevo.</p>
+      </div>
+
+      <ul id="favList" class="fav-list"></ul>
+    </aside>
+  </main>
+
+
+  <div id="loader" class="loader" hidden aria-label="Cargando" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Integrantes del equipo:
+        <strong>Amelyn Hofmann – 339148</strong> · <strong>Ethian White – 352225</strong> · 
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
